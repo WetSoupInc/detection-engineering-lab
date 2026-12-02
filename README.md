@@ -95,7 +95,7 @@ Detailed build notes, detections, results, and the troubleshooting log are kept 
 ├── configs/        # Sysmon config, inputs.conf, etc.
 ├── detections/     # one file per detection
 ├── scripts/        # PowerShell automation
-└── results/
+└── attack-runs/
 ```
 
 ## References
@@ -103,4 +103,3 @@ Detailed build notes, detections, results, and the troubleshooting log are kept 
 - MITRE ATT&CK
 - Atomic Red Team documentation
 - Splunk documentation
-- (Add your Sysmon config source)
