@@ -8,6 +8,10 @@ An isolated Active Directory lab where I generate adversary behavior with Atomic
 
 This project is a small enterprise-style environment designed to practice detection engineering. The lab consists of a pfSense firewall, an Active Directory domain controller, a Windows client, and a Splunk server. Atomic Red Team is used to simulate ATT&CK techniques, Sysmon provides endpoint telemetry, and Splunk is used to investigate activity and develop detections. For each attack simulation, I map activity to MITRE ATT&CK, write detections, and validate that those detections successfully identify the generated activity. PowerShell is used to automate portions of testing and validation.
 
+Q: How do you know your detections work?
+
+A: You test them by running a safe version of the attack and checking whether the alert fires.
+
 ## Tools
 
 Powershell, Active Directory, Atomic Red Team, Splunk, VMware, Pfsense.
