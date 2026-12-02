@@ -1,12 +1,12 @@
 # Detection Engineering Lab
 
-An isolated Active Directory lab where I generate adversary behavior with Atomic Red Team, detect it in Splunk, and automate the test-and-validate loop with PowerShell.
+An isolated Active Directory lab where I generate adversary behavior with Atomic Red Team, detect it in Splunk, and map the activity to MITRE ATT&CK.
 
 **Status:** In progress | **Last updated:** 11-22-2026 (I am currently studying for finals so I have to put that first for the time being)
 
 ## Overview
 
-This project is a small, self-contained enterprise environment built to practice detection engineering. A domain controller, a domain-joined Windows client, and a Splunk server run on an isolated virtual network behind a pfSense gateway. I run simulated attacks against the client, write detections for the activity they produce, and use PowerShell to check automatically that each detection fires.
+This project is a small enterprise-style environment designed to practice detection engineering. The lab consists of a pfSense firewall, an Active Directory domain controller, a Windows client, and a Splunk server. Atomic Red Team is used to simulate ATT&CK techniques, Sysmon provides endpoint telemetry, and Splunk is used to investigate activity and develop detections. For each attack simulation, I map activity to MITRE ATT&CK, write detections, and validate that those detections successfully identify the generated activity. PowerShell is used to automate portions of testing and validation.
 
 ## Tools
 
