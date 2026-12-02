@@ -96,9 +96,9 @@ My desktop reaches the lab through the VMware host adapter on `VMnet2` (`172.16.
 
 ## Documentation
 
-- [Network design](docs/network-design.md)
+- [Network design](docs/network-diagram.md)
 - [VM setup checklist](docs/vm-setup.md)
-- [pfSense notes](docs/pfsense.md)
+- [pfSense notes](docs/01-pfsense.md)
 
 Detections, run results, and the troubleshooting log are added to `detections/`, `attack-runs/`, and `docs/` as they are written.
 
