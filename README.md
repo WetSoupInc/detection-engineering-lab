@@ -2,7 +2,7 @@
 
 An isolated Active Directory lab where I generate adversary behavior with Atomic Red Team, detect it in Splunk, and automate the test-and-validate loop with PowerShell.
 
-**Status:** In progress | **Last updated:** 11-22-2026
+**Status:** In progress | **Last updated:** 11-22-2026 (I am currently studying for finals so I have to put that first for the time being)
 
 ## Overview
 
