@@ -2,19 +2,19 @@
 
 An isolated Active Directory lab where I generate adversary behavior with Atomic Red Team, detect it in Splunk, and map the activity to MITRE ATT&CK.
 
-**Status:** In progress | **Last updated:** 11-22-2026 (I am currently studying for finals so I have to put that first for the time being)
+**Status:** In progress, paused for exams and the AWS CCP | **Last updated:** 2026-12-02
 
 ## Overview
 
 This project is a small enterprise-style environment designed to practice detection engineering. The lab consists of a pfSense firewall, an Active Directory domain controller, a Windows client, and a Splunk server. Atomic Red Team is used to simulate ATT&CK techniques, Sysmon provides endpoint telemetry, and Splunk is used to investigate activity and develop detections. For each attack simulation, I map activity to MITRE ATT&CK, write detections, and validate that those detections successfully identify the generated activity. PowerShell is used to automate portions of testing and validation.
 
-Q: How do you know your detections work?
+The lab is under construction, so see [Progress](#progress) for what's built so far.
 
-A: You test them by running a safe version of the attack and checking whether the alert fires.
+The question this project answers: how do you know your detections work? You test them by running a safe version of the attack and checking whether the alert fires.
 
 ## Tools
 
-Powershell, Active Directory, Atomic Red Team, Splunk, VMware, Pfsense.
+PowerShell, Active Directory, Atomic Red Team, Sysmon, Splunk (Enterprise and Universal Forwarder), pfSense, VMware Workstation, MITRE ATT&CK
 
 ### How it works
 
@@ -59,36 +59,48 @@ flowchart LR
 | WIN-CLIENT | Windows 11 Enterprise (evaluation) | 2 / 4 GB | DHCP from DC01 | Domain-joined target, Atomic Red Team | Planned |
 | SPLUNK | Ubuntu Server 24.04 LTS | 4 / 8 GB | 172.16.10.20 (static) | Splunk Enterprise | Planned |
 
-The lab uses `172.16.10.0/24` rather than a `10.x` range because `10.x` addresses are common on campus networks and VPNs, and I wanted to avoid any chance of overlap.
-
 **Host:** Desktop, VMware Workstation, 32 GB RAM
 
 ## Design decisions
 
 - **Why VMware Workstation:** It's the hypervisor I already use and know well for hosting my VMs.
 - **Why an isolated network:** I want all malware-like behavior kept off my home LAN and from affecting anything outside the lab VMs.
-- **Why pfSense:** It adds another layer to the environment and gives me controlled egress. I can allow updates when I need them and block outbound traffic the rest of the time, so nothing malicious can reach out.
-- **Why Sysmon + Windows Security logs:** TODO (which config, and why)
+- **Why `172.16.10.0/24`:** `10.x` addresses are common on campus networks and VPNs, so I chose a range that's unlikely to overlap with either.
+- **Why pfSense:** It adds another layer to the environment and gives me controlled egress. I can allow updates when I need them and limit what leaves the lab the rest of the time.
+- **Why PowerShell:** Atomic Red Team's runner is PowerShell and Splunk exposes a REST API, so one script can run a test, query Splunk, and report pass or fail. (Planned; see Progress.)
+- **Why Sysmon + Windows Security logs:** Planned. I'll document the config I choose and why.
 
 ## Safety and isolation
 
-- No bridged adapters. Lab traffic stays on the host-only network
-- Internet access only through pfSense, and only while updating, never during attack tests
-- Shared folders, clipboard, and drag-and-drop disabled on all VMs
-- Clean-baseline snapshots taken before any attack, and before touching the DC
-- Defender exclusions applied only to the lab client's test folder (documented when added)
+| Control | Status |
+|---|---|
+| No bridged adapters; lab runs on host-only `VMnet2` | Done |
+| All outbound traffic goes through pfSense | Done |
+| Egress limited to updates only (toggle rule on pfSense) | Planned |
+| Shared folders, clipboard, and drag-and-drop disabled | Applied per VM at creation (pfSense: to confirm) |
+| Clean-baseline snapshots before any attack | Planned (pfSense baseline taken) |
+| Defender exclusion limited to the lab client's test folder | Planned |
+
+My desktop reaches the lab through the VMware host adapter on `VMnet2` (`172.16.10.2`, static), which I use for the pfSense and Splunk web interfaces. It's the one deliberate way into the lab.
 
 ## Progress
 
 | Milestone | Status |
 |---|---|
-| Network, pfSense, and DC up | Planned |
+| Virtual network and pfSense | Done |
+| DC01 (AD, DNS, DHCP) | Planned |
 | Client domain-joined | Planned |
 | Splunk receiving logs from both Windows hosts | Planned |
 | First detection validated against an Atomic test | Planned |
 | PowerShell automation of the test-and-check loop | Planned |
 
-Detailed build notes, detections, results, and the troubleshooting log are kept in `docs/`, `detections/`, and `attack-runs/` as they are written.
+## Documentation
+
+- [Network design](docs/network-design.md)
+- [VM setup checklist](docs/vm-setup.md)
+- [pfSense notes](docs/pfsense.md)
+
+Detections, run results, and the troubleshooting log are added to `detections/`, `attack-runs/`, and `docs/` as they are written.
 
 ## Repository layout
 
@@ -99,7 +111,7 @@ Detailed build notes, detections, results, and the troubleshooting log are kept 
 ├── configs/        # Sysmon config, inputs.conf, etc.
 ├── detections/     # one file per detection
 ├── scripts/        # PowerShell automation
-└── attack-runs/
+└── attack-runs/    # results of each Atomic test run
 ```
 
 ## References
