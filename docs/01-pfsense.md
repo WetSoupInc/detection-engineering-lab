@@ -44,4 +44,4 @@ I installed pfSense CE with the Netgate Installer, which downloads the packages 
 **What I'd do differently:** Check the VM's adapter settings first, before looking at routes, firewalls, or the network. Checking the simplest layer first would have saved time.
 
 ### Other notes
-- [Anything else you want to add: what you learned about WAN vs LAN, NAT vs host-only, etc.]
+- None yet
