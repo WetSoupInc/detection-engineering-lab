@@ -20,7 +20,7 @@ Notes on the OS choices:
 - **Subnet:** the lab uses `172.16.10.0/24` instead of a `10.x` range to avoid overlap with campus and VPN networks.
 
 Record your decisions here:
-- AD domain name: ______________
+- AD domain name: ___lab.internal___________
 - Lab admin accounts: stored in a password manager (never in the repo)
 - ISO download dates: ______________
 
