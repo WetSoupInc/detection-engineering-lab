@@ -103,4 +103,4 @@ Add anything that breaks here, then copy the good entries into the README's trou
 
 | Date | VM | Symptom | Root cause | Fix |
 |---|---|---|---|---|
-| 2025-12-22 | pfSense | Ping to the LAN address worked, but the web GUI timed out | LAN adapter was disconnected in the VM settings (Connect at power on unticked) | Reconnected the adapter. I also moved the lab to `172.16.10.0/24` while troubleshooting, to avoid overlap with campus `10.x` ranges |
+| 11-22-2026 | pfSense | Ping to the LAN address worked, but the web GUI timed out | LAN adapter was disconnected in the VM settings (Connect at power on unticked) | Reconnected the adapter. I also moved the lab to `172.16.10.0/24` while troubleshooting, to avoid overlap with campus `10.x` ranges |
