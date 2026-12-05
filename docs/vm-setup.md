@@ -21,8 +21,8 @@ Notes on the OS choices:
 
 Record your decisions here:
 - AD domain name: ___lab.internal___________
-- Lab admin accounts: stored in a password manager (never in the repo)
-- ISO download dates: ______________
+- Lab admin accounts: stored in a password manager (BitWarden)
+- ISO download dates: _____Varies_________
 
 ## 0. VMware network (once)
 
