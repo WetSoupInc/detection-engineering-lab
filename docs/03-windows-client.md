@@ -29,7 +29,8 @@ It plays the role of a user workstation, the most common starting point for real
 
 **Network check before joining.** I confirmed the client got its settings from DC01: an address in `172.16.10.100-200`, gateway `172.16.10.1`, DNS `172.16.10.10`, and a DHCP server of `172.16.10.10`. That proves DHCP on the domain controller is working.
 
-![Client network settings](images/win-client-ipconfig.png)
+<img width="831" height="580" alt="image" src="https://github.com/user-attachments/assets/dc289d1a-fb7a-4b04-8283-f6691a43179d" />
+
 
 **Domain join.** I joined the client to `lab.internal` with PowerShell (`Add-Computer`), which also renamed it to `WIN-CLIENT` and placed its computer account in the `LabComputers` OU. After the restart I logged in as a domain user to confirm the join, and checked from the DC that the computer account was in the right OU.
 
