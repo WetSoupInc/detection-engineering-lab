@@ -104,3 +104,10 @@ Add anything that breaks here, then copy the good entries into the README's trou
 | Date | VM | Symptom | Root cause | Fix |
 |---|---|---|---|---|
 | 11-22-2026 | pfSense | Ping to the LAN address worked, but the web GUI timed out | LAN adapter was disconnected in the VM settings (Connect at power on unticked) | Reconnected the adapter. I also moved the lab to `172.16.10.0/24` while troubleshooting, to avoid overlap with campus `10.x` ranges |
+| 12-03-2026 | DC01 | Running the user script: "not recognized as the name of a cmdlet" | Misspelled cmdlet name (missing hyphen), a typo in an OU name, and a missing `$` on a variable | Fixed the typos. Use Tab completion and read the name in the error text |
+| 12-03-2026 | DC01 | `Import-Csv: Could not find file 'users.csv'` | The CSV didn't exist in the current folder (`.\` means the current folder) | Created `users.csv` in that folder and reran only the user block |
+| 12-03-2026 | DC01 | `'-Path' is not recognized as a cmdlet` | The backtick line continuation wasn't the last character on the line, so `New-ADUser` ended early | Put the `New-ADUser` command on one line |
+| 12-03-2026 | DC01 | `New-ADUser: The object name has bad syntax`, with a path ending `OU=LabUsers,` | `$base` was empty: variables don't carry over to a new PowerShell session | Set `$base` and `$pw` again, then reran the user block |
+| 12-05-2026 | DC01 | `Add-DhcpServerv4Scope` errors, and a stray `17.16.10.0` scope | A misspelled cmdlet, a misspelled parameter (`-StarRange`), and a missing digit in the IP address | Removed the stray scope with `Remove-DhcpServerv4Scope`, then created the scope with the correct values |
+| 12-05-2026 | DC01 | `dcdiag` failed `SystemLog` (DHCP events 040B/040C, 0423, DNS registration 168E) | DHCP post-install step not completed (security groups missing); some events were from services starting before AD was ready | Ran `Add-DhcpServerSecurityGroup` and restarted the DHCP service. Re-run `dcdiag` later, since the test reads recent log events [add result] |
+ 
