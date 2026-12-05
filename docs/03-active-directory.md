@@ -26,7 +26,7 @@ It gives the lab a realistic domain environment: authentication, users, and the 
 
 **Domain.** I installed AD DS and DNS and promoted DC01 to a new forest for the domain `lab.internal`.
 
-![Domain promotion](images/dc01-domain-promotion.png) <img width="561" height="248" alt="image" src="https://github.com/user-attachments/assets/7ccc0281-d90e-4dad-b250-33456e0b5df8" />
+![Domain promotion]<img width="561" height="248" alt="image" src="https://github.com/user-attachments/assets/7ccc0281-d90e-4dad-b250-33456e0b5df8" /> 
 
 
 
