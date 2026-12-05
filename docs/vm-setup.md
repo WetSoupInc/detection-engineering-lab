@@ -57,14 +57,14 @@ Record your decisions here:
 
 ## 3. WIN-CLIENT (Windows 11 Enterprise)
 
-- [ ] New VM, 2 vCPU, 4 GB RAM, 60 GB disk, UEFI firmware, adapter `VMnet2`
-- [ ] Isolation settings before first boot (shared folders off, drag-and-drop and copy-paste off)
-- [ ] Add a Trusted Platform Module device (Workstation requires encrypting the VM to enable this; store the encryption password in your password manager, not in the repo)
-- [ ] Install Windows 11 Enterprise. Rename to `WIN-CLIENT`
-- [ ] **Test before joining:** it received a `172.16.10.1xx` address, gateway `.1`, DNS `.10`. If not, fix DHCP on the DC first
-- [ ] Join the domain, log in as a domain user
-- [ ] If the join fails: check DNS first, then clock skew
-- [ ] Snapshot: `client-domain-joined`
+- [x] New VM, 2 vCPU, 4 GB RAM, 60 GB disk, UEFI firmware, adapter `VMnet2`
+- [x] Isolation settings before first boot (shared folders off, drag-and-drop and copy-paste off)
+- [x] Add a Trusted Platform Module device (Workstation requires encrypting the VM to enable this; store the encryption password in your password manager, not in the repo)
+- [x] Install Windows 11 Enterprise. Rename to `WIN-CLIENT`
+- [x] **Test before joining:** it received a `172.16.10.1xx` address, gateway `.1`, DNS `.10`. If not, fix DHCP on the DC first
+- [x] Join the domain, log in as a domain user
+- [x] If the join fails: check DNS first, then clock skew
+- [x] Snapshot: `client-domain-joined`
 
 ## 4. SPLUNK (Ubuntu Server 24.04)
 
