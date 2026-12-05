@@ -88,8 +88,8 @@ My desktop reaches the lab through the VMware host adapter on `VMnet2` (`172.16.
 | Milestone | Status |
 |---|---|
 | Virtual network and pfSense | Done |
-| DC01 (AD, DNS, DHCP) | Planned |
-| Client domain-joined | Planned |
+| DC01 (AD, DNS, DHCP) | Done |
+| Client domain-joined | Done |
 | Splunk receiving logs from both Windows hosts | Planned |
 | First detection validated against an Atomic test | Planned |
 | PowerShell automation of the test-and-check loop | Planned |
