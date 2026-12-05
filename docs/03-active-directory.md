@@ -26,7 +26,7 @@ It gives the lab a realistic domain environment: authentication, users, and the 
 
 **Domain.** I installed AD DS and DNS and promoted DC01 to a new forest for the domain `lab.internal`.
 
-![Domain promotion](images/dc01-domain-promotion.png)<img width="1003" height="612" alt="image" src="https://github.com/user-attachments/assets/150a7034-b840-46bb-b392-d55d964aa46d" />
+![Domain promotion](images/dc01-domain-promotion.png)
 
 
 **OUs, groups, and users.** I created three OUs (`LabUsers`, `LabComputers`, `LabGroups`), two groups (`IT`, `Finance`) in `LabGroups`, and four test users in `LabUsers`. I did this with a PowerShell script, [`scripts/New-LabUsers.ps1`](../scripts/New-LabUsers.ps1), that reads `users.csv` and creates one user per row, so it's repeatable and reviewable. The script prompts for the test-user password, so no password is stored in the repo. `LabComputers` is where the Windows client's computer account will go when it joins.
