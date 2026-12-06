@@ -34,7 +34,8 @@ It plays the role of a user workstation, the most common starting point for real
 
 **Domain join.** I joined the client to `lab.internal` with PowerShell (`Add-Computer`), which also renamed it to `WIN-CLIENT` and placed its computer account in the `LabComputers` OU. After the restart I logged in as a domain user to confirm the join, and checked from the DC that the computer account was in the right OU.
 
-![Domain join](images/win-client-domain-join.png)
+<img width="806" height="312" alt="image" src="https://github.com/user-attachments/assets/b4bdabaf-77b3-4047-9c5f-03556178a9ca" />
+
 
 **Sysmon, Universal Forwarder, Atomic Red Team.** Planned. These come after Splunk is built, so I can confirm logs arrive before running any attacks.
 
@@ -44,7 +45,7 @@ It plays the role of a user workstation, the most common starting point for real
 
 ### Snapshots
 - `client-domain-joined`
-- [Add `win11-fresh-install` here if you took it.]
+- `win11-fresh-install`
 
 ### Defender exclusions
 None yet. When I install Atomic Red Team, I'll add an exclusion for the test folder only and document it here.
