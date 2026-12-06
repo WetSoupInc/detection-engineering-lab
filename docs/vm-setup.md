@@ -66,7 +66,7 @@ Record your decisions here:
 - [x] If the join fails: check DNS first, then clock skew
 - [x] Snapshot: `client-domain-joined`
 
-## 4. SPLUNK (Ubuntu Server 24.04)
+## 4. SPLUNK (Ubuntu Server 24.04.5)
 
 - [ ] New VM, 4 vCPU, 8 GB RAM, 80+ GB disk, adapter `VMnet2`
 - [ ] Isolation settings before first boot (shared folders off, drag-and-drop and copy-paste off)
