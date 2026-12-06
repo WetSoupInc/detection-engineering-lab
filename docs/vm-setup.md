@@ -68,16 +68,16 @@ Record your decisions here:
 
 ## 4. SPLUNK (Ubuntu Server 24.04.5)
 
-- [ ] New VM, 4 vCPU, 8 GB RAM, 80+ GB disk, adapter `VMnet2`
-- [ ] Isolation settings before first boot (shared folders off, drag-and-drop and copy-paste off)
-- [ ] Install Ubuntu Server (minimal, with OpenSSH). Hostname `splunk`
-- [ ] Static IP `172.16.10.20/24` via netplan, gateway `172.16.10.1`, DNS `172.16.10.10`
-- [ ] Install `open-vm-tools`
-- [ ] Install Splunk Enterprise, enable boot-start, create the admin account
-- [ ] Enable receiving on port 9997 and create your index (for example `wineventlog` or a lab index of your choice)
-- [ ] If you enable `ufw`, allow 9997 (forwarders), 8000 (web UI), and 22 (SSH)
-- [ ] **Test:** `ss -tlnp` shows 9997 and 8000 listening, and the web UI loads from the host or client
-- [ ] Snapshot: `splunk-installed`
+- [x] New VM, 4 vCPU, 8 GB RAM, 80+ GB disk, adapter `VMnet2`
+- [x] Isolation settings before first boot (shared folders off, drag-and-drop and copy-paste off)
+- [x] Install Ubuntu Server (minimal, with OpenSSH). Hostname `splunk`
+- [x] Static IP `172.16.10.20/24` via netplan, gateway `172.16.10.1`, DNS `172.16.10.10`
+- [x] Install `open-vm-tools`
+- [x] Install Splunk Enterprise, enable boot-start, create the admin account
+- [x] Enable receiving on port 9997 and create your index (for example `wineventlog` or a lab index of your choice)
+- [x] If you enable `ufw`, allow 9997 (forwarders), 8000 (web UI), and 22 (SSH)
+- [x] **Test:** `ss -tlnp` shows 9997 and 8000 listening, and the web UI loads from the host or client
+- [x] Snapshot: `splunk-installed`
 
 ## 5. Tools and verification
 
