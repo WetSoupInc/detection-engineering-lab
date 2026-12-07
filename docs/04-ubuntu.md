@@ -35,6 +35,7 @@ It collects Sysmon and Windows event logs from DC01 and WIN-CLIENT so I can writ
 Test on the DC that the connection between the Ubuntu Server and it is real
 <img width="938" height="403" alt="image" src="https://github.com/user-attachments/assets/1ba04102-0e07-4bf1-b6f3-e5f35045265e" />
 
+---
 
 Logs are not arriving yet. The forwarders and Sysmon are the next step, and this screenshot goes in once they are working:
 
