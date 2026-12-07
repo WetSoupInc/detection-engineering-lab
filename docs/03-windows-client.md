@@ -31,11 +31,13 @@ It plays the role of a user workstation, the most common starting point for real
 
 <img width="831" height="580" alt="image" src="https://github.com/user-attachments/assets/dc289d1a-fb7a-4b04-8283-f6691a43179d" />
 
+---
 
 **Domain join.** I joined the client to `lab.internal` with PowerShell (`Add-Computer`), which also renamed it to `WIN-CLIENT` and placed its computer account in the `LabComputers` OU. After the restart I logged in as a domain user to confirm the join, and checked from the DC that the computer account was in the right OU.
 
 <img width="806" height="312" alt="image" src="https://github.com/user-attachments/assets/b4bdabaf-77b3-4047-9c5f-03556178a9ca" />
 
+---
 
 **Sysmon, Universal Forwarder, Atomic Red Team.** Planned. These come after Splunk is built, so I can confirm logs arrive before running any attacks.
 
