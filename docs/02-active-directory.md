@@ -22,7 +22,7 @@ It gives the lab a realistic domain environment: authentication, users, and the 
 
 ## Setup
 
-**Network.** I gave DC01 a static IP with pfSense as the gateway and its own address as DNS. AD relies on DNS to locate the domain controller, so a DC points at itself.
+**Network.** I gave DC01 a static IP with pfSense as the gateway and its own address as DNS. AD relies on DNS to locate the domain controller, so a DC points at itself. 
 
 **Domain.** I installed AD DS and DNS and promoted DC01 to a new forest for the domain `lab.internal`.
 
