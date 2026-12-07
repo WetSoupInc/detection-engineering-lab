@@ -55,9 +55,9 @@ flowchart LR
 | VM | OS | vCPU / RAM | IP | Role | Status |
 |---|---|---|---|---|---|
 | pfSense | pfSense CE | 1 / 1 GB | 172.16.10.1 (LAN) | Gateway, controlled egress | Built |
-| DC01 | Windows Server 2022 | 2 / 4 GB | 172.16.10.10 (static) | AD DS, DNS, DHCP | Planned |
-| WIN-CLIENT | Windows 11 Enterprise (evaluation) | 2 / 4 GB | DHCP from DC01 | Domain-joined target, Atomic Red Team | Planned |
-| SPLUNK | Ubuntu Server 24.04 LTS | 4 / 8 GB | 172.16.10.20 (static) | Splunk Enterprise | Planned |
+| DC01 | Windows Server 2022 | 2 / 4 GB | 172.16.10.10 (static) | AD DS, DNS, DHCP | Built |
+| WIN-CLIENT | Windows 11 Enterprise (evaluation) | 2 / 4 GB | DHCP from DC01 | Domain-joined target, Atomic Red Team | Built |
+| SPLUNK | Ubuntu Server 24.04 LTS | 4 / 8 GB | 172.16.10.20 (static) | Splunk Enterprise | Built |
 
 **Host:** Desktop, VMware Workstation, 32 GB RAM
 
@@ -90,7 +90,7 @@ My desktop reaches the lab through the VMware host adapter on `VMnet2` (`172.16.
 | Virtual network and pfSense | Done |
 | DC01 (AD, DNS, DHCP) | Done |
 | Client domain-joined | Done |
-| Splunk receiving logs from both Windows hosts | Planned |
+| Splunk receiving logs from both Windows hosts | Done |
 | First detection validated against an Atomic test | Planned |
 | PowerShell automation of the test-and-check loop | Planned |
 
