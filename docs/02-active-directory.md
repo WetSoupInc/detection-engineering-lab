@@ -28,15 +28,17 @@ It gives the lab a realistic domain environment: authentication, users, and the 
 
 <img width="561" height="248" alt="image" src="https://github.com/user-attachments/assets/7ccc0281-d90e-4dad-b250-33456e0b5df8" /> 
 
+---
+
 **OUs, groups, and users.** I created three OUs (`LabUsers`, `LabComputers`, `LabGroups`), two groups (`IT`, `Finance`) in `LabGroups`, and four test users in `LabUsers`. I did this with a PowerShell script, [`scripts/New-LabUsers.ps1`](../scripts/New-LabUsers.ps1), that reads `users.csv` and creates one user per row, so it's repeatable and reviewable. The script prompts for the test-user password, so no password is stored in the repo. `LabComputers` is where the Windows client's computer account will go when it joins.
 
 <img width="1008" height="566" alt="image" src="https://github.com/user-attachments/assets/67ef7ccf-d459-4542-8904-d533603e73dc" />
 
+---
 
 **DHCP.** I installed the DHCP role through PowerShell and created a scope of `172.16.10.100-200`, with router `172.16.10.1`, DNS `172.16.10.10`, and the domain name `lab.internal` as options. The range sits away from the static addresses (`.1`, `.10`, `.20`), so nothing collides. I authorized the server in AD (only approved servers can run DHCP) and completed the DHCP security group step.
 
 <img width="877" height="174" alt="image" src="https://github.com/user-attachments/assets/4c1e1a18-6b1a-4b8f-b88c-e0864b11427b" />
-
 
 **DNS forwarder.** DC01 answers for `lab.internal`. Everything else is forwarded to pfSense (`172.16.10.1`), so external names resolve through the firewall.
 
