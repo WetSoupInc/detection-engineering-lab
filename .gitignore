@@ -1,0 +1,13 @@
+# Secrets and licenses
+*.lic
+*.pem
+*.key
+*.secret
+.env
+passwd
+
+# Splunk and Windows junk
+*.log
+*.pcap
+Thumbs.db
+.DS_Store
