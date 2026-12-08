@@ -81,9 +81,9 @@ Record your decisions here:
 
 ## 5. Tools and verification
 
-- [ ] Install Sysmon on DC01 and WIN-CLIENT with your chosen config (record the source in `configs/` and the README)
-- [ ] Install the Universal Forwarder on both. `outputs.conf` points to `172.16.10.20:9997`, and `inputs.conf` collects Security, Sysmon, and PowerShell logs
-- [ ] **Verify:** `index=* | stats count by host, sourcetype` shows events from both hosts
+- [x] Install Sysmon on DC01 and WIN-CLIENT with your chosen config (record the source in `configs/` and the README)
+- [x] Install the Universal Forwarder on both. `outputs.conf` points to `172.16.10.20:9997`, and `inputs.conf` collects Security, Sysmon, and PowerShell logs
+- [x] **Verify:** `index=* | stats count by host, sourcetype` shows events from both hosts
 - [ ] Snapshot everything as a clean baseline
 - [ ] Install Atomic Red Team on the client last, after logs are flowing, and add the Defender exclusion for its test folder only (document it)
 
