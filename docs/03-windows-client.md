@@ -39,9 +39,10 @@ It plays the role of a user workstation, the most common starting point for real
 
 ---
 
-**Sysmon, Universal Forwarder, Atomic Red Team.** Planned. These come after Splunk is built, so I can confirm logs arrive before running any attacks.
+Sysmon is downloaded and running.
 
-![Sysmon running](images/win-client-sysmon.png)
+<img width="796" height="351" alt="Screenshot 2026-12-07 165215" src="https://github.com/user-attachments/assets/98ec3204-a7d2-4a9f-91f3-1bf05200d633" />
+
 
 ## Notes
 
