@@ -37,9 +37,11 @@ Test on the DC that the connection between the Ubuntu Server and it is real
 
 ---
 
-Logs are not arriving yet. The forwarders and Sysmon are the next step, and this screenshot goes in once they are working:
+Logs arriving to splunk, which is located on the ubuntu server.
 
-![Logs arriving](images/splunk-sysmon-ingest.png)
+<img width="1142" height="484" alt="image" src="https://github.com/user-attachments/assets/54dae8af-8044-453c-9fe9-9222c7db9c1e" />
+
+---
 
 ### Why these choices
 - **Static IP:** the forwarders point at a fixed address, so it can't change.
