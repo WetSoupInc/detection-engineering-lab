@@ -49,9 +49,13 @@ It gives the lab a realistic domain environment: authentication, users, and the 
 - The pfSense GUI loads from a browser inside the DC
 - `dcdiag /q` reports only the `SystemLog` test (see Notes)
 
-**Sysmon and Universal Forwarder.** Planned. I'll install them once the Splunk server is up and add a screenshot of logs arriving.
+---
 
-![Forwarder sending to Splunk](images/dc01-forwarder.png)
+**Sysmon and Universal Forwarder.** This is just showing a screenshot of the logs that are coming from the DC.
+
+<img width="1132" height="680" alt="image" src="https://github.com/user-attachments/assets/3706b741-2ca8-463f-8a03-c672c2629b42" />
+
+
 
 ## Notes
 
