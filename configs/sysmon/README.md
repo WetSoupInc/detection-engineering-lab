@@ -21,7 +21,7 @@ I chose this config because it provides telemetry aligned with MITRE ATT&CK tech
 Installed from an elevated PowerShell on each host:
 
 ```powershell
-.\Sysmon64.exe -accepting-eula -i .\sysmonconfig.xml
+.\Sysmon64.exe -i .\sysmonconfig.xml
 ```
 
 ## How it connects to the rest of the lab
