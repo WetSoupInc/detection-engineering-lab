@@ -2,7 +2,7 @@
 
 An isolated Active Directory lab where I generate adversary behavior with Atomic Red Team, detect it in Splunk, and map the activity to MITRE ATT&CK.
 
-**Status:** In progress | **Last updated:** 2026-12-06
+**Status:** In progress | **Last updated:** 2026-12-08
 
 ## Overview
 
