@@ -1,4 +1,4 @@
-# VM Setup Checklist
+# VM Setup Checklist and Troubleshooting Log
 
 Build order: **VMware network → pfSense → DC01 → WIN-CLIENT → SPLUNK → tools**. A VM is only done when it passes its test. Snapshot after each pass, then flip its row in the README.
 
