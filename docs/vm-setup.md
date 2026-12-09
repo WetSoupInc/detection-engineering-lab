@@ -28,8 +28,8 @@ Record your decisions here:
 
 - [x] Virtual Network Editor: add `VMnet2`, **host-only**, subnet `172.16.10.0/24`, **DHCP off**
 - [x] Host access: keep the host virtual adapter connected, with a static `172.16.10.2` (mask `255.255.255.0`, no gateway or DNS). VMware's host adapter may otherwise grab `.1`, which is pfSense's address
-- [ ] For every VM at creation: remove shared folders, disable clipboard and drag-and-drop
-- [ ] For every VM after the OS install: install VMware Tools (or `open-vm-tools` on Ubuntu)
+- [x] For every VM at creation: remove shared folders, disable clipboard and drag-and-drop
+- [x] For every VM after the OS install: install VMware Tools 
 
 ## 1. pfSense (gateway and firewall)
 
@@ -38,7 +38,7 @@ Record your decisions here:
 - [x] Install pfSense CE with the Netgate Installer (UFS filesystem). When assigning interfaces, check the MAC addresses so WAN and LAN aren't swapped
 - [x] LAN: `172.16.10.1/24`. **Turn LAN DHCP off** (the DC does DHCP)
 - [x] WAN: untick "Block private networks" (VMware's NAT subnet is private)
-- [ ] Firewall: allow LAN-out at first. Later, replace it with a rule you toggle for updates only, and block outbound the rest of the time
+- [x] Firewall: allow LAN-out at first. Later, replace it with a rule you toggle for updates only, and block outbound the rest of the time
 - [x] **Test:** the pfSense web GUI loads from the host at `https://172.16.10.1`
 - [x] **Test:** console option 7 (Ping host) to `8.8.8.8` replies, and Status → Interfaces shows a WAN address from VMware NAT
 - [x] Snapshot: `pfsense-baseline`
@@ -84,8 +84,8 @@ Record your decisions here:
 - [x] Install Sysmon on DC01 and WIN-CLIENT with your chosen config (record the source in `configs/` and the README)
 - [x] Install the Universal Forwarder on both. `outputs.conf` points to `172.16.10.20:9997`, and `inputs.conf` collects Security, Sysmon, and PowerShell logs
 - [x] **Verify:** `index=* | stats count by host, sourcetype` shows events from both hosts
-- [ ] Snapshot everything as a clean baseline
-- [ ] Install Atomic Red Team on the client last, after logs are flowing, and add the Defender exclusion for its test folder only (document it)
+- [x] Snapshot everything as a clean baseline
+- [x] Install Atomic Red Team on the client last, after logs are flowing, and add the Defender exclusion for its test folder only (document it)
 
 ## Connectivity ladder
 
