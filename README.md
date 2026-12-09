@@ -122,9 +122,9 @@ My desktop reaches the lab through the VMware host adapter on `VMnet2` (`172.16.
 - [Network design](docs/network-diagram.md)
 - [VM setup checklist and troubleshooting log](docs/vm-setup.md)
 - [pfSense](docs/01-pfsense.md)
-- [DC01: Active Directory](docs/03-active-directory.md)
-- [WIN-CLIENT: Windows 11](docs/04-windows-client.md)
-- [SPLUNK](docs/05-splunk.md)
+- [DC01: Active Directory](docs/02-active-directory.md)
+- [WIN-CLIENT: Windows 11](docs/03-windows-client.md)
+- [SPLUNK](docs/04-ubuntu.md)
 - [Sysmon configuration](configs/sysmon/README.md)
 
 Detections and run results will be added to `detections/` and `attack-runs/` as they are written.
