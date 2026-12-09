@@ -98,18 +98,7 @@ flowchart LR
 
 My desktop reaches the lab through the VMware host adapter on `VMnet2` (`172.16.10.2`, static), which I use for the pfSense and Splunk web interfaces. It's the one deliberate way into the lab.
 
-### Isolation test results (2026-12-09, from WIN-CLIENT)
-
-| Test | Egress toggle off | Egress toggle on |
-|---|---|---|
-| Ping my desktop's network gateway (private range) | Blocked | Blocked |
-| TCP port 80 to that gateway | Blocked | Not tested |
-| Ping `8.8.8.8` (internet) | Blocked | Works |
-| Ping DC01 and SPLUNK (lab) | Works | Works |
-| Logs still reaching Splunk | Yes | Yes |
-| pfSense and Splunk web UIs from my desktop | Work | Work |
-
-Blocked attempts appear in the pfSense firewall log.
+Isolation was tested with the internet toggle both off and on. Private networks stayed unreachable in both cases, and lab traffic and logging kept working. The firewall rules and full test results are in the [network design doc](docs/network-diagram.md#firewall-rules).
 
 ### Known limitations
 
