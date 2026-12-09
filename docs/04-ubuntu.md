@@ -37,7 +37,7 @@ Test on the DC that the connection between the Ubuntu Server and it is real
 
 ---
 
-Logs arriving to splunk, which is located on the ubuntu server.
+Logs arriving to splunk.
 
 <img width="1142" height="484" alt="image" src="https://github.com/user-attachments/assets/54dae8af-8044-453c-9fe9-9222c7db9c1e" />
 
