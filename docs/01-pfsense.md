@@ -18,11 +18,24 @@ It enforces the segmentation. The lab VMs have no direct connection to the inter
 ## Setup
 I installed pfSense CE with the Netgate Installer, which downloads the packages during the install, so the WAN adapter needed internet access. I matched each adapter to WAN or LAN by its MAC address, then set the LAN to `172.16.10.1/24` with DHCP turned off (the domain controller will hand out addresses instead). I manage the firewall from my desktop at `https://172.16.10.1` through the VMware host adapter on `VMnet2` (`172.16.10.2`).
 
-![WAN and LAN interfaces](images/pfsense-interfaces.png)
+<img width="505" height="54" alt="image" src="https://github.com/user-attachments/assets/8a265d44-fb22-438d-8f46-84433da49e8e" />
 
-[Firewall rules and why you chose them. Currently the default LAN allow rule. WAN "Block private networks" unticked because VMware's NAT subnet is private: confirm you did this.]
 
-![Firewall rules](images/pfsense-firewall-rules.png)
+---
+
+Rule 1: Anti-Lockout rule is auto-set so I can get in and change the rules
+Rule 2: I need to allow DNS to access PfSense
+Rule 3: Default IPv4 rule, not needed so its been disabled.
+Rule 4: Default IPv6 rule, not needed so its been disabled.
+Rule 5: This is the true isolation rule. It makes sure the lab cannot reach private IP's
+Rule 6: My controlled access so I can update the lab. Off by default until its needed.
+
+<img width="1143" height="395" alt="image" src="https://github.com/user-attachments/assets/b6bf1b35-8112-415f-bf0b-c944c7a7ad21" />
+
+---
+Firewall logs showing that the rules have taken effect and are blocking the right IP addresses.
+
+<img width="1126" height="200" alt="image" src="https://github.com/user-attachments/assets/bc9a5179-bd63-4398-a6b3-a4a45b289640" />
 
 ## Notes
 
