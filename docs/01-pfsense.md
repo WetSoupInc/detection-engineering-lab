@@ -23,12 +23,12 @@ I installed pfSense CE with the Netgate Installer, which downloads the packages 
 
 ---
 
-Rule 1: Anti-Lockout rule is auto-set so I can get in and change the rules
-Rule 2: I need to allow DNS to access PfSense
-Rule 3: Default IPv4 rule, not needed so its been disabled.
-Rule 4: Default IPv6 rule, not needed so its been disabled.
-Rule 5: This is the true isolation rule. It makes sure the lab cannot reach private IP's
-Rule 6: My controlled access so I can update the lab. Off by default until its needed.
+- **Rule 1 (Anti-Lockout):** Built into pfSense, so I can always reach the web interface to manage the rules.
+- **Rule 2 (Allow DNS):** Lets lab machines send DNS queries to pfSense.
+- **Rule 3 (Default IPv4 allow):** Disabled, because it would let all lab traffic out and bypass the rules below it.
+- **Rule 4 (Default IPv6 allow):** Disabled, because the lab doesn't use IPv6 and it would be a second way out.
+- **Rule 5 (Block private ranges):** The isolation rule, which stops the lab from reaching any private network, including the one my desktop is on.
+- **Rule 6 (Egress toggle):** Lets the lab reach the internet for updates, and stays disabled until I need it.
 
 <img width="1143" height="395" alt="image" src="https://github.com/user-attachments/assets/b6bf1b35-8112-415f-bf0b-c944c7a7ad21" />
 
