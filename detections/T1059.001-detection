@@ -1,0 +1,39 @@
+# Detection: [short name, e.g. PowerShell encoded command]
+
+**ATT&CK:** T1059.001, Command and Scripting Interpreter: PowerShell
+**Tactic:** Execution
+**Status:** [Draft / Validated]
+**Last updated:** 2026-12-10
+
+## Goal
+[One sentence: what behavior does this detection catch?]
+
+## Strategy
+[How it works in plain words: which events it looks at and what pattern it looks for. Say why this is behavior and not just one exact command.]
+
+## Detection (SPL)
+
+```
+[your final search here]
+```
+
+## Technical context
+- **Data sources:** [for example Sysmon EventCode 1, PowerShell 4104]
+- **Key fields:** [for example Image, CommandLine, ParentImage]
+- **Why these fields:** [one or two sentences]
+
+## Blind spots
+[What this detection would miss. For example: PowerShell launched without the flag you look for, obfuscation you don't match, other shells.]
+
+## False positives
+[Legitimate things that could trigger it, and how you'd tell them apart.]
+
+## Validation
+- **Atomic test:** T1059.001 test [n], [test name]
+- **Result:** [Fired / Did not fire]
+- **Normal activity check:** [What normal PowerShell you ran and whether the detection stayed quiet]
+- **Run record:** [link to attack-runs file]
+
+## Priority and response
+- **Priority:** [Low / Medium / High, and why]
+- **If this fires:** [first 2 or 3 things an analyst would check, such as parent process, user, what the process did next]
