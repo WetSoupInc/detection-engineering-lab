@@ -9,7 +9,7 @@
 - **Time started:** [4:45pm, ETC]
 
 ## What the test does
-In simple terms, it basically just runs encrypted PowerShell scripts with variations of the flag. This would mean that each would look different than the other but still yield the same output. 
+In simple terms, it basically just runs encoded PowerShell scripts with variations of the flag. This would mean that each would look different than the other but still yield the same output. 
 
 <img width="958" height="490" alt="image" src="https://github.com/user-attachments/assets/6e5d12a3-81da-4e72-a031-7047a113c3e4" />
 
