@@ -1,22 +1,25 @@
-# Attack run: 2026-12-10, T1059.001 test [n]
+# Attack run: 2026-12-11, T1059.001 test 15
 
 ## Setup
 - **Technique:** T1059.001, PowerShell
-- **Atomic test:** [n], [test name]
+- **Atomic test:** 15, ATHPowerShellCommandLineParameter -EncodedCommand parameter variations
 - **Host:** WIN-CLIENT
 - **Snapshot before run:** `client-baseline-atomic-ready`
 - **Egress toggle:** Off
-- **Time started:** [time, with time zone]
+- **Time started:** [4:45pm, ETC]
 
 ## What the test does
-[What the atomic actually runs, in your own words, from `-ShowDetails`.]
+In simple terms, it basically just runs encrypted PowerShell scripts with variations of the flag. This would mean that each would look different than the other but still yield the same output. 
+
+<img width="958" height="490" alt="image" src="https://github.com/user-attachments/assets/6e5d12a3-81da-4e72-a031-7047a113c3e4" />
+
 
 ## Prediction (written before running)
-[Which events you expected, and which fields you expected to show it.]
+I think there will be maybe 5 events. I am not too sure exactly what will show or how the events will vary, as this is my first time using AtomicRedTeam. I do like the suprise though, as I won't know what an attacker will send my way at a job. I had watched a video before this where someone showed how an Encoded Powershell may look like in logs so I am expecting Image to show Powershell but not sure what Parent Image might be.
 
 ## What I ran
 ```powershell
-Invoke-AtomicTest T1059.001 -TestNumbers [n]
+Invoke-AtomicTest T1059.001 -TestNumbers 15
 ```
 
 ## What happened
