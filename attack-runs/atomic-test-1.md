@@ -36,21 +36,21 @@ Invoke-AtomicTest T1059.001 -TestNumbers 15 -InputArgs @{ command_line_switch_ty
 | Time (Splunk display) | Variation | Executed | Detected |
 |---|---|---|---|
 | 19:45:52 | default (`-E`, hyphen) | Yes | Yes |
-| 20:39:23 | [fill in] | Yes | Yes |
-| 21:47:48 | [fill in] | Yes | Yes |
-| 21:50:49 | [fill in] | Yes | Yes |
-| n/a | EmDash | No | Not tested |
+| 20:39:23 | default (`-E`, hyphen) | Yes | Yes |
+| 21:47:48 | /E | Yes | Yes |
+| 21:50:49 | -EncodedCommand | Yes | Yes |
+| n/a | EmDash | Yes | N/A |
 
-EmDash attempt: [paste the error or what happened]
+EmDash attempt: Not sure what happened. The test ran but it didn't show up anywhere.
 
 ## What happened
-- **Test output:** [Did it run cleanly? Any errors?]
+- **Test output:** All attempts other than the EmDash ran cleanly. I had no errors.
 - **Sysmon EventCode 1:**
   - `Image`: `C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe`
   - `CommandLine`: `powershell.exe -NoProfile -E <base64>`
   - `ParentImage`: `C:\Windows\System32\wbem\WmiPrvSE.exe` (the harness starts the encoded command through WMI, not directly from my PowerShell window)
   - `User`: `LAB\Administrator`
-  - Decoded base64 (UTF-16LE): [what it decoded to. The start of the string decodes to `Write-Host`]
+  - Decoded base64 (UTF-16LE): Write-Host 14d41786-eb13-4c0a-b504-2d1df554c6fa
 - **PowerShell 4104:** Not available in Splunk. The client logs 4104 script block events locally, but its PowerShell log is not reaching Splunk (see Notes). DC01's is.
 - **Other events:**
   - A wrapper process per run: `"powershell.exe" & {Out-ATHPowerShellCommandLineParameter ... -EncodedCommandParamVariation <value> -Execute ...}`, parent PowerShell. This is the harness starting the test, not attacker behavior
@@ -69,17 +69,15 @@ After the detecting the first encoded powershell log, I decoded it in base64 and
 <img width="614" height="838" alt="Screenshot 2026-12-11 183134" src="https://github.com/user-attachments/assets/614af225-5a13-476a-b029-ed68f1273940" />
 
 ## Prediction vs result
-[Your words. Facts to draw on:
-- Expected about 5 events. Found 4 encoded launches, plus wrapper and prerequisite-check events
-- Expected Image = PowerShell. Correct
-- Did not know the parent. It was WmiPrvSE.exe
-- It's "encoded", not "encrypted": I decoded it in CyberChef (the nulls were UTF-16LE)]
+- Well some of my predictions were kind of dumb, like of course it was going to be powershell.
+- I also didn't realize that it just runs one variation per test, and I have to set the variation.
+- I expected 5 events, I ended up running it 5 times but the EmDash didn't show.
 
 ## Detection result
-- **Detection used:** [link to the detection file, for example `../detections/T1059.001-encoded-command.md`]
+- **Detection used:** [link to the detection file, for example `./detections/T1059.001-detection.md`]
 - **Fired:** Yes, on all 4 variations that executed
 - **Not tested:** the EmDash variation did not run, so Unicode-dash spellings are unverified
-- **Normal activity check:** [Confirm: wrapper and prerequisite rows did not match, and normal PowerShell (for example `Get-Process`) did not match]
+- **Normal activity check:** Normal activity like Get-Proccess did not match.
 
 ## Cleanup
 - **Cleanup command run:** yes
@@ -90,4 +88,3 @@ After the detecting the first encoded powershell log, I decoded it in base64 and
 - The test's prerequisite is a download from the PowerShell Gallery, so egress had to be turned on briefly
 - Splunk searches over "Last 24 hours" returned nothing, while "All time" found the events. Event times were later than the Splunk server's "now" (time zone or clock mismatch)
 - The client's PowerShell 4104 events are not reaching Splunk. Config is correct (`index = windows`, input enabled), and a forwarder restart did not fix it. Still open
-- [Anything you want to change next time]
