@@ -6,7 +6,7 @@
 - **Host:** WIN-CLIENT
 - **Snapshot before run:** client-baseline-art-ready
 - **Egress toggle:** Off
-- **Time started:** [local time, and which time zone your Splunk display uses]
+- **Time started:** 3:47pm ETC
 
 ## What the test does
 The test will create a user in the command prompt. This test is much more light than some of the other ones but it could be a reality in which a threat actor creates an account.
