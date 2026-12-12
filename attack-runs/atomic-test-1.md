@@ -56,11 +56,17 @@ EmDash attempt: [paste the error or what happened]
   - A wrapper process per run: `"powershell.exe" & {Out-ATHPowerShellCommandLineParameter ... -EncodedCommandParamVariation <value> -Execute ...}`, parent PowerShell. This is the harness starting the test, not attacker behavior
   - Prerequisite-check processes (`Get-Module -Name AtomicTestHarnesses ...`) from `-CheckPrereqs`
 
-![Detection results table](images/[screenshot-name].png)
+## Detection Table result
+The quality is a little bad because I had to generate many events to troubleshoot but after running the detection command these were my results.
+<img width="2304" height="695" alt="Screenshot 2026-12-11 190720" src="https://github.com/user-attachments/assets/903f6ff6-d0a8-4e16-8819-806b466a66aa" />
 
-![Sysmon event](images/[screenshot-name].png)
 
-![Decoded base64](images/[screenshot-name].png)
+## Decoded Base64
+After the detecting the first encoded powershell log, I decoded it in base64 and (UTF-16LE). This was the result of that.
+
+<br>
+
+<img width="614" height="838" alt="Screenshot 2026-12-11 183134" src="https://github.com/user-attachments/assets/614af225-5a13-476a-b029-ed68f1273940" />
 
 ## Prediction vs result
 [Your words. Facts to draw on:
