@@ -72,7 +72,7 @@ After the detecting the first encoded powershell log, I decoded it in base64 and
 ## Prediction vs result
 - Well some of my predictions were kind of dumb, like of course it was going to be powershell.
 - I also didn't realize that it just runs one variation per test, and I have to set the variation.
-- I expected 5 events, I ended up running it 5 times but the EmDash didn't show.
+- I expected 5 events. I ended up manually running it 5 times but the EmDash didn't show, so I only ended up with 4 events shown.
 
 ## Detection result
 - **Detection used:**  [/detections/T1059.001-detection.md`]
