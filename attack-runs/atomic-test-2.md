@@ -117,7 +117,7 @@ Results for Sysmon Events:
 
 ## Cleanup
 - **Cleanup command run:** Yes, after test 5.
-- **Test accounts removed:** [yes/no, how you checked. Accounts: `T1136.001_CMD` and `T1136.001_PowerShell`]
+- **Test accounts removed:** Yes, went back to a snapshot and used 'Get-LocalUser'.
 - **Reverted to snapshot:** Yes, client-baseline-art-ready.
 
 ## Notes
