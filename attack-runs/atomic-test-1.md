@@ -27,6 +27,7 @@ Invoke-AtomicTest T1059.001 -TestNumbers 15 -GetPrereqs
 Default run, then variations one at a time:
 ```powershell
 Invoke-AtomicTest T1059.001 -TestNumbers 15
+Invoke-AtomicTest T1059.001 -TestNumbers 15
 Invoke-AtomicTest T1059.001 -TestNumbers 15 -InputArgs @{ encoded_command_param_variation = "EncodedCommand" }
 Invoke-AtomicTest T1059.001 -TestNumbers 15 -InputArgs @{ command_line_switch_type = "ForwardSlash" }
 Invoke-AtomicTest T1059.001 -TestNumbers 15 -InputArgs @{ command_line_switch_type = "EmDash" }
