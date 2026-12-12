@@ -15,7 +15,7 @@ The test will create a user in the command prompt. This test is much more light 
 
 
 ## Prediction (written before running)
-Because I have already seen an atomic test due to the first one my guess will be a little more simple. I would simply assume that an account will be created with the command prompt as the image. I could see this showing up in security logs under event ID 4720. Not too sure what the parent image would be. If this was a real attempt maybe a macro than ran or some form of persistence but not sure for the test.
+Because I have already seen an atomic test due to the first one my guess will be a little more simple. I would simply assume that an account will be created with the command prompt as the image. I could see this showing up in security logs under event ID 4720. Not too sure what the parent image would be. If this was a real attempt maybe a macro than ran or some form of persistence but not sure for the test. After a little research before running this test, I would also look to check Sysmon events to see what process where running that could have created this new user. 
 
 
 ## What I ran
