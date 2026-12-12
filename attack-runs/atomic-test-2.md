@@ -45,11 +45,27 @@ Errors or odd output: [paste any]
   - More than one process for one command? [Yes/No, what]
 - **Other events:** [anything else near the same time]
 
-![Test output](images/[screenshot-name].png)
+Test output
 
-![Security event](images/[screenshot-name].png)
+<br>
 
-![Sysmon event](images/[screenshot-name].png)
+<img width="956" height="135" alt="image" src="https://github.com/user-attachments/assets/bff63e65-f546-4c7d-bcf5-9e0137916990" />
+
+---
+
+Security Event
+
+<br>
+
+<img width="1128" height="553" alt="image" src="https://github.com/user-attachments/assets/f0091033-715e-4859-b1cb-30108d001954" />
+
+---
+Sysmon Event
+
+<br>
+
+<img width="851" height="1059" alt="image" src="https://github.com/user-attachments/assets/0a8fd96a-be69-4629-bb89-0bce3cd52b7b" />
+
 
 ## Prediction vs result
 [Your words: what you expected, what you got, what surprised you, what you got wrong.]
