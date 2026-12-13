@@ -97,7 +97,9 @@ Sysmon Event
 - Surprises: two process events for one command, the password visible in the command line, and the first attempt failing on password policy]
 
 ## Detection result
-- **Detection used:** [links, for example `../detections/T1136.001-[short-name].md`]
+-- **Detection used:**
+  - [Sysmon: net user /add](../detections/T1136.001-net-user-add.md)
+  - [Security: account created (4720)](../detections/T1136.001-local-account-created.md)
 - **Fired:**
   - Security 4720 search: Yes, on test 4 and test 5
   - Sysmon `net user /add` search: Yes on test 4 (`net.exe` and `net1.exe`). Test 5: No
