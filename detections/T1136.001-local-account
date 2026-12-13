@@ -1,0 +1,57 @@
+# Detection: Local account created (Security 4720)
+
+**ATT&CK:** T1136.001, Create Account: Local Account
+**Tactic:** Persistence
+**Status:** Draft (fired on tests 4 and 5; the normal-activity check is not filled in yet)
+**Last updated:** 2026-12-12
+
+## Goal
+Catch any account being created, whatever method was used, by watching for Windows Security event 4720 ("A user account was created").
+
+## Strategy
+[Your words: what is this search looking at, and why does it catch the behavior regardless of how the account was made? What does it give you that the Sysmon detection does not, and the other way around?]
+
+Pieces of the search, for reference:
+- `index=windows source="WinEventLog:Security" EventCode=4720`: the Security log, account-created events only
+- `table ...`: time, host, the new account, and who created it. `Account_Name` holds two values (the creator first, then the new account), and `New_Account_Account_Name` is the new account alone
+
+## Detection (SPL)
+
+```
+index=windows source="WinEventLog:Security" EventCode=4720
+| table _time, host, New_Account_Account_Name, Account_Name
+```
+
+## Technical context
+- **Data sources:** Windows Security log, event 4720, from WIN-CLIENT and DC01 through the Universal Forwarders, index `windows`. The fields come from the Splunk Add-on for Microsoft Windows
+- **Depends on:** the audit policy for user account management being turned on. If it were off, there would be no 4720 events and this detection would see nothing
+- **Key fields:** `New_Account_Account_Name` (the new account), `Account_Name` (creator first, then the new account)
+- **Why these fields:** together they answer "which account was created" and "who created it" without a second search
+
+## Blind spots
+- **Success only:** a failed attempt (like my first test 4 run) never produces a 4720
+- **No process information:** it says an account was created, not which program did it. The Sysmon detection answers that
+- **Depends on logging:** if the audit policy is changed, or the Security log is cleared or not forwarded, the event never arrives
+- **Domain accounts:** a domain account is logged on the domain controller, so this search would also show DC01's events, not just the client's
+- [Anything else you think of]
+
+## False positives
+- **Windows setup accounts.** Before any test, this search already showed three events from 2026-12-05: `labadmin`, `defaultuser0` and `WDAGUtilityAccount`. They were created by machine accounts (names ending in `$`) during setup, which is normal
+- IT staff creating accounts legitimately, or imaging and onboarding tools
+- How to tell them apart: who the creator is (a machine account during setup, or a person), whether it matches a known change, and whether the new account then gets added to the Administrators group
+- [Anything you find in your own baseline]
+
+## Validation
+- **Atomic test:** T1136.001 test 4 (command prompt) and test 5 (PowerShell)
+- **Result:** Fired on both, for `T1136.001_CMD` and `T1136.001_PowerShell`. Both were created by `Administrator`
+- **Normal activity check:** [Before the tests, the search only showed the 12-05 setup accounts, and nothing from normal use. Say what you did to check and what you saw]
+- **Run record:** [attack-runs/atomic-test-2.md](../attack-runs/atomic-test-2.md)
+
+## Priority and response
+- **Priority:** [Low / Medium / High, and why. Think about: how often should a workstation get a new local account, and what would a new account mean if it was not expected?]
+- **If this fires:**
+  1. **Who created it:** the first value of `Account_Name`. Is that account expected to create accounts? Is it a person or a machine account?
+  2. **What account:** the name in `New_Account_Account_Name`. Does it look like a real user, or something made to blend in?
+  3. **Was it expected:** is there a known change, onboarding, or setup that explains it?
+  4. **How was it made:** pivot to the Sysmon detection on the same host around the same time to find the process
+  5. **What it did next:** look for the account being enabled or added to Administrators (4722, 4732) and any logon by the new account
