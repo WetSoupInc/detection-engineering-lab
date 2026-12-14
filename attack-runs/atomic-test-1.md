@@ -32,7 +32,6 @@ Invoke-AtomicTest T1059.001 -TestNumbers 15 -InputArgs @{ encoded_command_param_
 Invoke-AtomicTest T1059.001 -TestNumbers 15 -InputArgs @{ command_line_switch_type = "ForwardSlash" }
 Invoke-AtomicTest T1059.001 -TestNumbers 15 -InputArgs @{ command_line_switch_type = "EmDash" }
 ```
-[Correct this list to what you really ran.]
 
 | Time (Splunk display) | Variation | Executed | Detected |
 |---|---|---|---|
