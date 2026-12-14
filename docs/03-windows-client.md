@@ -49,9 +49,10 @@ Sysmon is downloaded and running.
 ### Snapshots
 - `client-domain-joined`
 - `win11-fresh-install`
+- `client-baseline-art-ready`
 
 ### Defender exclusions
-None yet. When I install Atomic Red Team, I'll add an exclusion for the test folder only and document it here.
+- `C:\AtomicRedTeam` (folder only), added when I installed Atomic Red Team. Its test files include tools Defender flags and deletes, so without the exclusion the tests can't exist. Defender still protects the rest of the client.
 
 ### Problems
 - **Windows 11 setup loop.** During first setup, creating the local account kept sending me back to the start after the third security question ("Something went wrong"). I had named the account `Local`. Using a different name, `labadmin`, fixed it. I don't know for certain why `Local` failed, so I treat the name as the likely cause rather than a confirmed one.
