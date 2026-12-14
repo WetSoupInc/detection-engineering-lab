@@ -75,7 +75,7 @@ After the detecting the first encoded powershell log, I decoded it in base64 and
 - I expected 5 events. I ended up manually running it 5 times but the EmDash didn't show, so I only ended up with 4 events shown.
 
 ## Detection result
-- **Detection used:**  [/detections/T1059.001-detection.md`]
+- **Detection used:** [PowerShell encoded command](../detections/T1059.001-encoded-command.md)
 - **Fired:** Yes, on all 4 variations that executed
 - **Not tested:** the EmDash variation did not run, so Unicode-dash spellings are unverified
 - **Normal activity check:** Normal activity like Get-Proccess did not match.
