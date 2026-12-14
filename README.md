@@ -2,7 +2,7 @@
 
 An isolated Active Directory lab where I run attack simulations with Atomic Red Team, catch them with Splunk searches, and map each detection to MITRE ATT&CK.
 
-**Status:** In progress | **Last updated:** 2026-12-12
+**Status:** In progress | **Last updated:** 2026-12-13
 
 ## What this is
 
@@ -21,6 +21,10 @@ The question I'm answering: **how do you know your detections actually work?** Y
 | T1136.001 Create local account | [Account created (4720)](detections/T1136.001-local-account-created.md) | Windows Security log | Tests 4, 5 | Fired on both |
 
 Each detection file has the search, what it misses, what could set it off by accident, and what an analyst would check first. The run records are in [`attack-runs/`](attack-runs/): [T1059.001](attack-runs/atomic-test-1.md) and [T1136.001](attack-runs/atomic-test-2.md). Each one has my prediction written *before* I ran the test, so you can see what I got right and wrong.
+
+Example: the account-creation detection firing on the Atomic test, in Splunk.
+
+<img width="1144" height="569" alt="image" src="https://github.com/user-attachments/assets/3a0fbe3d-b045-430d-bba8-51ad14291cf2" />
 
 ## How it works
 
@@ -71,7 +75,7 @@ Attack simulations run here, so keeping them contained was the first thing I bui
 - The forwarders run as Local System so they can read the Sysmon log. Production would use a least-privilege account.
 - VMs talk to each other directly, so pfSense doesn't filter traffic between them. That's intended here.
 - PowerShell script block events (4104) from the client aren't reaching Splunk yet, so the PowerShell detection relies on Sysmon alone.
-- Splunk's clock and the Windows VMs' clocks don't agree, so "Last 24 hours" can come back empty. I search with a wider time range instead.
+- Splunk's clock appears to be a few hours off from the event timestamps, so "Last 24 hours" can come back empty. I search with a wider time range instead.
 - One variation of the encoded-PowerShell test (look-alike Unicode dashes) didn't run, so it's untested.
 - Three detections on a lab network isn't a tuned production ruleset. The false-positive checks are small.
 
@@ -85,7 +89,7 @@ Attack simulations run here, so keeping them contained was the first thing I bui
 
 ## How I used AI
 
-I used Claude as a tutor and drafting assistant: it helped me plan the lab, troubleshoot, explain concepts, and tighten the wording of the docs. I ran every test myself, the results come from my own logs, and the predictions are my own. I'm still learning regex, and I've documented the searches so I can explain what each piece does.
+I used Claude as a tutor and drafting assistant, and GitHub Copilot for a final consistency check across the repo. They helped me plan the lab, troubleshoot, explain concepts, and tighten the wording of the docs. I ran every test myself, the results come from my own logs, and the predictions are my own. I'm still learning regex, and I've documented the searches so I can explain what each piece does.
 
 ## Repo layout and docs
 
@@ -95,7 +99,7 @@ I used Claude as a tutor and drafting assistant: it helped me plan the lab, trou
 ├── configs/        # Sysmon config (with README), inputs.conf, outputs.conf
 ├── detections/     # one file per detection
 ├── attack-runs/    # one file per test session
-└── scripts/        # PowerShell automation (planned)
+└── scripts/        # PowerShell: lab user creation (done), test-and-check automation (planned)
 ```
 
 - [Network design](docs/network-diagram.md) · [VM setup and troubleshooting log](docs/vm-setup.md)
