@@ -87,4 +87,4 @@ After the detecting the first encoded powershell log, I decoded it in base64 and
 - Running scripts was blocked by the execution policy in a new PowerShell window. Fix: `Set-ExecutionPolicy Bypass -Scope Process` (or RemoteSigned for the current user)
 - The test's prerequisite is a download from the PowerShell Gallery, so egress had to be turned on briefly
 - Splunk searches over "Last 24 hours" returned nothing, while "All time" found the events. Event times were later than the Splunk server's "now" (time zone or clock mismatch)
-- The client's PowerShell 4104 events are not reaching Splunk. Config is correct (`index = windows`, input enabled), and a forwarder restart did not fix it. Still open
+- The client's PowerShell 4104 events weren't are not reaching Splunk. Config is correct (`index = windows`, input enabled), and a forwarder restart did not fix it. Had to change the Splunk time to "All Time" to see. It was just a time error.
