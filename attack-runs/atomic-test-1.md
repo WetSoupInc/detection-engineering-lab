@@ -6,7 +6,7 @@
 - **Host:** WIN-CLIENT
 - **Snapshot before run:** `client-baseline-atomic-ready`, plus the AtomicTestHarnesses module installed afterward (the test's prerequisite, installed with egress temporarily on)
 - **Egress toggle:** Off during the runs
-- **Time started:** [confirm: Splunk shows the first encoded launch at 19:45:52, so check which time zone your Splunk display uses before writing a local time]
+- **Time started:** 19:45:52 ETC
 
 ## What the test does
 In simple terms, it basically just runs encoded PowerShell scripts with variations of the flag. This would mean that each would look different than the other but still yield the same output. Each run uses one variation, set with `-InputArgs`.
