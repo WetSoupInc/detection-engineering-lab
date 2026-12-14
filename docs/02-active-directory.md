@@ -67,7 +67,7 @@ It gives the lab a realistic domain environment: authentication, users, and the 
   - A path ending in `OU=LabUsers,` meant a variable was empty. Variables don't carry over to a new PowerShell session.
   - "Could not find file `users.csv`" meant the CSV wasn't in the current folder (`.\` means the current folder).
 - **DHCP typos.** A misspelled cmdlet, a misspelled parameter (`-StarRange`), and a missing digit in an IP address (`17.16.10.100`) created a stray `17.16.10.0` scope. I removed it and recreated the scope correctly. Lesson: read the numbers in an error message, and use Tab completion for command names.
-- **`dcdiag` `SystemLog` warnings.** After setting up DHCP, `dcdiag` flagged DHCP events: its security groups were missing because the post-install step wasn't finished, and a few startup events from DHCP and DNS coming up before AD was ready. I ran `Add-DhcpServerSecurityGroup`, restarted the DHCP service, and confirmed the groups and the authorization. The test reads recent log events, so old ones can linger after the cause is fixed. [Add the result of re-running `dcdiag` here.]
+- **`dcdiag` `SystemLog` warnings.** After setting up DHCP, `dcdiag` flagged DHCP events: its security groups were missing because the post-install step wasn't finished, and a few startup events from DHCP and DNS coming up before AD was ready. I ran `Add-DhcpServerSecurityGroup`, restarted the DHCP service, and confirmed the groups and the authorization. The test reads recent log events, so old ones can linger after the cause is fixed.
 
 ### What I'd do differently
 - Write the script in the ISE script pane and run it with F5 instead of typing blocks in the console, so a typo is a one-line fix.
