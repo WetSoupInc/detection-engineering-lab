@@ -1,6 +1,6 @@
 # DC01: Domain Controller
 
-**Status:** AD, DNS, and DHCP built. Sysmon and the Universal Forwarder come after the Splunk server exists.
+**Status:** Built. AD, DNS and DHCP are running, and Sysmon and the Universal Forwarder send logs to Splunk.
 
 ## Overview
 DC01 is the lab's Windows Server domain controller. It runs Active Directory, DNS, and DHCP for the `lab.internal` domain, so it holds the users and groups, answers name lookups, and hands out addresses to lab machines.
@@ -51,7 +51,7 @@ It gives the lab a realistic domain environment: authentication, users, and the 
 
 ---
 
-**Sysmon and Universal Forwarder.** This is just showing a screenshot of the logs that are coming from the DC.
+**Sysmon and Universal Forwarder.** DC01 runs Sysmon with the [sysmon-modular config](../configs/sysmon/README.md), and the forwarder sends the Security, Sysmon and PowerShell logs to Splunk (port 9997, index `windows`). The screenshot shows DC01's events arriving in Splunk.
 
 <img width="1132" height="680" alt="image" src="https://github.com/user-attachments/assets/3706b741-2ca8-463f-8a03-c672c2629b42" />
 
