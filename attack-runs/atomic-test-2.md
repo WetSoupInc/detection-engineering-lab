@@ -103,7 +103,6 @@ Sysmon Event
 - **Fired:**
   - Security 4720 search: Yes, on test 4 and test 5
   - Sysmon `net user /add` search: Yes on test 4 (`net.exe` and `net1.exe`). Test 5: No
-- **Not tested:** [for example creating an account from the GUI, adding to the Administrators group (tests 8 and 9), running `net1.exe` directly]
 - **Normal activity check:** I used 'net user' and 'net view' to check and the detection stayed quiet.
 
 ---
