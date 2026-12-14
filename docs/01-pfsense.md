@@ -57,4 +57,4 @@ Firewall logs showing that the rules have taken effect and are blocking the righ
 **What I'd do differently:** Check the VM's adapter settings first, before looking at routes, firewalls, or the network. Checking the simplest layer first would have saved time.
 
 ### Other notes
-- None yet
+- I honestly forgot the password and I had to reset it in the vm. I ended up making sure the password was set and documented properly but this was silly.
