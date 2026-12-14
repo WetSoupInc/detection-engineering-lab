@@ -74,7 +74,7 @@ Record your decisions here:
 - [x] Static IP `172.16.10.20/24` via netplan, gateway `172.16.10.1`, DNS `172.16.10.10`
 - [x] Install `open-vm-tools`
 - [x] Install Splunk Enterprise, enable boot-start, create the admin account
-- [x] Enable receiving on port 9997 and create your index (for example `wineventlog` or a lab index of your choice)
+- [x] Enable receiving on port 9997 and create your index (for example `windows' or a lab index of your choice)
 - [x] If you enable `ufw`, allow 9997 (forwarders), 8000 (web UI), and 22 (SSH)
 - [x] **Test:** `ss -tlnp` shows 9997 and 8000 listening, and the web UI loads from the host or client
 - [x] Snapshot: `splunk-installed`
@@ -99,8 +99,6 @@ When something doesn't work, climb this in order. The first rung that fails is t
 
 ## Troubleshooting notes
 
-Add anything that breaks here, then copy the good entries into the README's troubleshooting section.
-
 | Date | VM | Symptom | Root cause | Fix |
 |---|---|---|---|---|
 | 11-22-2026 | pfSense | Ping to the LAN address worked, but the web GUI timed out | LAN adapter was disconnected in the VM settings (Connect at power on unticked) | Reconnected the adapter. I also moved the lab to `172.16.10.0/24` while troubleshooting, to avoid overlap with campus `10.x` ranges |
@@ -113,4 +111,8 @@ Add anything that breaks here, then copy the good entries into the README's trou
 | 12-05-2026 | WIN-CLIENT | Windows 11 setup kept returning to the start of the local account screen after the third security question ("Something went wrong") | Not confirmed. The account name was `Local`, and changing it fixed the loop, so the name is the likely cause | Used a different account name (`labadmin`) |
 | 12-08-2026 | WIN-CLIENT | Security and PowerShell logs reached Splunk, but Sysmon logs didn't. `splunkd.log` showed `Could not subscribe to Windows Event Log channel 'Microsoft-Windows-Sysmon/Operational'`, `errorCode=5` | Access denied (error code 5). The forwarder service was running as the limited `NT SERVICE\SplunkForwarder` account, which most likely lacks read access to the Sysmon log. Not confirmed by checking the log's permissions | Changed the service to run as Local System (`sc.exe config SplunkForwarder obj= LocalSystem`), restarted it, and waited a few minutes. Sysmon events then arrived. Local System is a lab shortcut; production would use a least-privilege account with explicit channel access |
 | 12-10-2026 | SPLUNK | After installing the Sysmon add-on, searches on the old sourcetype returned nothing and no Sysmon fields were extracted | The add-on relabeled the sourcetype to XmlWinEventLog, and its field extractions didn't apply to the XML events. Not fully confirmed | Searched by the new sourcetype and extracted fields with rex.
-| 12-10-2026 | SPLUNK | After installing the Sysmon add-on, searches on the old sourcetype returned nothing and no Sysmon fields were extracted | The add-on relabeled the sourcetype to XmlWinEventLog, and Sysmon fields were not extracted from the XML events. The Splunk Add-on for Microsoft Windows was missing | Searched by the new sourcetype and used rex as a stopgap. On 12-11-2026 installed the Splunk Add-on for Microsoft Windows [version], after which the fields extracted. |
+| 12-11-2026 | WIN-CLIENT | Importing the Invoke-AtomicRedTeam module in a new PowerShell window failed: "running scripts is disabled on this system" | The PowerShell execution policy blocks scripts. It is not Defender, and not the folder exclusion | `Set-ExecutionPolicy Bypass -Scope Process` (this window only), or `RemoteSigned -Scope CurrentUser` |
+| 12-11-2026 | WIN-CLIENT | T1059.001 test 15 needed a prerequisite and wouldn't run | The test needs the AtomicTestHarnesses module, which comes from the PowerShell Gallery, and egress was off | Turned the egress toggle on, ran `-GetPrereqs`, turned it off again, and confirmed isolation was back |
+| 12-11-2026 | SPLUNK | Search over "Last 24 hours" returned nothing, but "All time" showed the events | Events were stamped later than the Splunk server's current time. Probably the Splunk VM's clock or time zone is off by a few hours. Not confirmed or fixed | Search with `earliest=-1d latest=+1d`, or All time. Fixing the Splunk VM's clock is a later task |
+| 12-11-2026 | WIN-CLIENT | PowerShell script block events (4104) were in the client's local log but not in Splunk, while DC01's arrived | Not found. The input stanza shows `disabled = 0` and `index = windows`, and a forwarder restart didn't help | Still open. The PowerShell detection uses Sysmon process events only |
+| 12-12-2026 | WIN-CLIENT | Atomic test T1136.001-4 failed with exit code 2: "the password does not meet the password policy requirements" (error 2245) | The test's default password didn't meet the account password policy | I just ran it again and it was fine. |
