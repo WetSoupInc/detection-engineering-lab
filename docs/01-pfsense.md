@@ -9,10 +9,10 @@ It enforces the segmentation. The lab VMs have no direct connection to the inter
 ## Specs
 | | |
 |---|---|
-| OS | pfSense CE [version, from the dashboard] |
+| OS | pfSense CE version, 2.9.2 |
 | CPU | 1 vCPU |
 | RAM | 1 GB |
-| Disk | [16-20] GB, UFS filesystem |
+| Disk | 16-20 GB, UFS filesystem |
 | Adapters | WAN: NAT (`VMnet8`), LAN: host-only (`VMnet2`) |
 
 ## Setup
