@@ -9,7 +9,7 @@ It collects Sysmon and Windows event logs from DC01 and WIN-CLIENT so I can writ
 ## Specs
 | | |
 |---|---|
-| OS | Ubuntu Server [24.04.x] LTS |
+| OS | Ubuntu Server 24.04.5 LTS |
 | Hostname | `splunk` |
 | CPU | 4 vCPU |
 | RAM | 8 GB |
