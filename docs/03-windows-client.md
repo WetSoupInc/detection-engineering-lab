@@ -1,6 +1,6 @@
 # WIN-CLIENT: Attack Target
 
-**Status:** Built and domain-joined. Sysmon, the Universal Forwarder, and Atomic Red Team come after the Splunk server exists.
+**Status:** Built and domain-joined. Sysmon and the Universal Forwarder send logs to Splunk, and Atomic Red Team is installed. Atomic tests have been run here (see [attack-runs](../attack-runs/)).
 
 ## Overview
 WIN-CLIENT is a domain-joined Windows 11 machine that acts as an employee workstation. It's where Atomic Red Team tests will run.
