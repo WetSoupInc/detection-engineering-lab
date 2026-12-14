@@ -15,7 +15,7 @@ I chose this config because it provides telemetry aligned with MITRE ATT&CK tech
 
 ## Tradeoffs
 - It logs more than a minimal config, so there is more noise and more data volume in Splunk. That's fine at lab scale, but it would need tuning in a real environment.
-- I haven't tuned it yet. [I will update this when I do.]
+- I haven't tuned it yet.
 
 ## How it was installed
 Installed from an elevated PowerShell on each host:
