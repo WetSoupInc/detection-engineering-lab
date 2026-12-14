@@ -32,7 +32,7 @@ Example: the account-creation detection firing on the Atomic test, in Splunk.
 2. **Log:** Sysmon and the Windows Security log record what happened
 3. **Ship:** The Splunk Universal Forwarder sends the logs to Splunk
 4. **Detect:** A Splunk search looks for the behavior, mapped to ATT&CK
-5. **Validate:** I check the search fires on the test and stays quiet on normal activity. Automating this step with a PowerShell script is next *(planned)*
+5. **Validate:** I check the search fires on the test and stays quiet on normal activity. Automating this with a PowerShell script is a possible next step *(not built yet)*
 
 ```mermaid
 flowchart LR
