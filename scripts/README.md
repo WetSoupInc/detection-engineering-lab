@@ -40,3 +40,9 @@ A run where the test succeeded and the detection passed:
 A run where the test succeeded and the detection failed (I set the code to EventCode = 9999):
 
 <img width="673" height="259" alt="image" src="https://github.com/user-attachments/assets/ceae8a38-3894-41b3-87f1-52ea981f9f3e" />
+
+---
+
+The output of the results.csv:
+
+<img width="756" height="477" alt="image" src="https://github.com/user-attachments/assets/dc106009-931a-489f-944f-9bc1c32ff3b3" />
