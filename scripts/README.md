@@ -29,3 +29,14 @@ It prompts for the Splunk login each time. No credentials are stored in the scri
 
 **Other scripts**
 - `New-LabUsers.ps1`: creates the lab OUs, groups and test users on DC01 from `users.csv`. See [DC01](../docs/02-active-directory.md).
+
+---
+A run where the test succeeded and the detection passed:
+
+<img width="659" height="259" alt="image" src="https://github.com/user-attachments/assets/8af2d610-2912-412d-bbd7-abe31a6a4ecd" />
+
+--- 
+
+A run where the test succeeded and the detection failed (I set the code to EventCode = 9999):
+
+<img width="673" height="259" alt="image" src="https://github.com/user-attachments/assets/ceae8a38-3894-41b3-87f1-52ea981f9f3e" />
